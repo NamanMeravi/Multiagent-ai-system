@@ -1,0 +1,165 @@
+
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+!.env.sample
+
+*.pem
+*.key
+*.crt
+secrets/
+credentials/
+
+# ==========================================
+# NODE.JS MICROSERVICES
+# ==========================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+logs/
+
+# Build outputs
+dist/
+build/
+coverage/
+.nyc_output/
+
+# Framework caches
+.next/
+.nuxt/
+.output/
+.vite/
+.cache/
+.parcel-cache/
+
+# ==========================================
+# REACT FRONTEND
+# ==========================================
+
+.eslintcache
+*.tsbuildinfo
+
+# ==========================================
+# PYTHON / LANGGRAPH / FASTAPI
+# ==========================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python build artifacts
+*.egg
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# uv: keep pyproject.toml, uv.lock and .python-version committed
+.uv/
+
+# Testing and linting
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# LangGraph
+.langgraph_api/
+*.checkpoint
+
+# ==========================================
+# DOCKER
+# ==========================================
+
+.docker/
+docker-data/
+docker-volumes/
+*.pid
+
+# ==========================================
+# REDIS
+# ==========================================
+
+dump.rdb
+appendonly.aof
+nodes.conf
+redis-data/
+ 
+*.rdb
+*.aof
+
+# ==========================================
+# DATABASES
+# ==========================================
+
+*.db
+*.sqlite
+*.sqlite3
+postgres-data/
+mysql-data/
+mongodb-data/
+database-data/
+
+# ==========================================
+# AI MODELS & VECTOR DATABASES
+# ==========================================
+
+chroma_db/
+vector_store/
+faiss_index/
+qdrant_storage/
+milvus_data/
+
+# Files produced by the agent service (PDF / PPT agents), one folder per user
+backend/services/agent/generated/
+
+# ==========================================
+# IDE & EDITORS
+# ==========================================
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Claude Code: personal settings (shared .claude/settings.json is kept)
+.claude/settings.local.json
+
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+
+tmp/
+temp/
+*.tmp
+*.bak
+*.old
