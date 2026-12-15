@@ -4,9 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "redis": "docker compose up -d",
-    "services": "concurrently -k -c blue,green,magenta,yellow \"npm:dev:*\"",
-    "dev": "npm run redis && npm run services",
+    "dev": "concurrently -k -c blue,green,magenta,yellow \"npm:dev:*\"",
     "dev:gateway": "npm --prefix gateway run dev",
     "dev:auth": "npm --prefix services/auth run dev",
     "dev:chat": "npm --prefix services/chat run dev",

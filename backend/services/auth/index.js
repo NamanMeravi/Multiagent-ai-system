@@ -1,19 +1,13 @@
-// Must be the first import: loads .env before any other module (e.g. the shared
-// Redis client) reads process.env. Imports run before the code below them.
+// Must be the first import: loads .env before any other module reads process.env
 import 'dotenv/config'
 import express from 'express'
 import cookieParser from 'cookie-parser'
 import { DBconnect } from './config/db.js'
-import { connectRedis } from '../../shared/redis/redis.js'
 import authroute from './routes/auth.route.js'
 
 const PORT = process.env.PORT
 
 const app = express()
-
-// Requests arrive through the gateway on this machine; trust its X-Forwarded-For
-// header so req.ip is the real client IP (stored in the session)
-app.set('trust proxy', 'loopback')
 
 app.use(express.json())
 app.use(cookieParser())
@@ -35,9 +29,8 @@ app.use((err,req,res,next)=>{
     })
 })
 
-// Connect to MongoDB and Redis first, then start accepting requests
+// Connect to MongoDB first, then start accepting requests
 await DBconnect()
-await connectRedis()
 
 app.listen(PORT,()=>{
     console.log(`auth started at port ${PORT}`);

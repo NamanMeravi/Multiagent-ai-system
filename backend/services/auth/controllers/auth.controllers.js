@@ -1,8 +1,6 @@
 import User from "../models/auth.model.js";
 import bcrypt from "bcryptjs";
-import { createSession, deleteSession } from "../../../shared/redis/session.js";
-
-import jwt from 'jsonwebtoken'
+import jwt from "jsonwebtoken";
 
 // Shared cookie settings. `secure` (HTTPS-only) is turned on in production;
 // maxAge matches the 1-day JWT lifetime so the cookie and token expire together.
@@ -13,18 +11,13 @@ const cookieOptions = {
     maxAge: 24 * 60 * 60 * 1000
 }
 
-// Creates a Redis session, signs a JWT that carries the session id (sid), and sets the cookie
-const startSession = async(req, res, user)=>{
-    const sid = await createSession(user, {
-        ip: req.ip,
-        userAgent: req.get("user-agent")
+// Logs the user in: signs a JWT with their id and stores it in an httpOnly cookie
+const setTokenCookie = (res, user)=>{
+    const token = jwt.sign({ id: user._id, username: user.username }, process.env.JWT_KEY, {
+        expiresIn: "1d"
     })
 
-    const token = jwt.sign({id:user._id,username:user.username,sid},process.env.JWT_KEY,{
-        expiresIn:"1d"
-    })
-
-    res.cookie("token",token,cookieOptions);
+    res.cookie("token", token, cookieOptions)
 }
 
 export const signup = async(req,res,next)=>{
@@ -58,7 +51,7 @@ export const signup = async(req,res,next)=>{
     )
 
 
-    await startSession(req, res, user)
+    setTokenCookie(res, user)
 
     res.status(201).json({
         message:"User registered successfully",
@@ -106,7 +99,7 @@ export const login = async(req,res,next)=>{
         })
     }
 
-    await startSession(req, res, user)
+    setTokenCookie(res, user)
 
     res.status(200).json({
         message:"User logged in successfully",
@@ -127,19 +120,8 @@ export const login = async(req,res,next)=>{
 }
 
 
-export const logout = async(req, res)=> {
-    const token = req.cookies?.token
-
-    if (token) {
-        try {
-            // ignoreExpiration: still clean up the session if the JWT just expired
-            const { sid } = jwt.verify(token, process.env.JWT_KEY, { ignoreExpiration: true })
-            await deleteSession(sid)
-        } catch (error) {
-            // Invalid/tampered token: there is no session to delete, just clear the cookie
-        }
-    }
-
+// Deletes the cookie, so the browser no longer sends the token
+export const logout = (req, res)=> {
     res.clearCookie("token",cookieOptions)
 
     res.status(200).json({
