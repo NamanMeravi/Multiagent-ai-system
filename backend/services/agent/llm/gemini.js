@@ -70,7 +70,7 @@ export const generateText = async ({ system, messages }) => {
     return res.text ?? ''
 }
 
-// 2. Structured output: the reply is JSON that must match a zod schema (router, pdf, ppt)
+// 2. Structured output: the reply is JSON that must match a zod schema (router)
 export const generateObject = async ({ system, messages, schema, timeout }) => {
     const res = await generate({
         contents: toContents(messages),

@@ -8,9 +8,6 @@ const PORT = process.env.PORT
 
 const app = express()
 
-// Requests arrive through the gateway on this machine; trust its X-Forwarded-For header
-app.set('trust proxy', 'loopback')
-
 app.use(express.json())
 
 app.use('/', chatroute)

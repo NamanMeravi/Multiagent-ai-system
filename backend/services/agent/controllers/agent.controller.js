@@ -1,8 +1,6 @@
 import { z } from 'zod'
-import { agents } from '../agents/index.js'
-import { routeQuery } from '../router/router.js'
+import { agentGraph } from '../graph/agent.graph.js'
 import { getMessages, saveMessage } from '../services/chat.client.js'
-import { getFilePath } from '../files/storage.js'
 
 const bodySchema = z.object({
     // Goes into the chat service URL, so only accept a real MongoDB id
@@ -31,9 +29,8 @@ export const handleQuery = async (req, res) => {
         { role: 'user', content: query }
     ]
 
-    // 2. Pick an agent and run it
-    const { agent, reason } = await routeQuery(messages)
-    const { content, sources, files } = await agents[agent].run({ messages, userId })
+    // 2. Run the graph: the router picks an agent, the agent answers
+    const { agent, reason, content, sources } = await agentGraph.invoke({ messages })
     if (!content?.trim()) throw new Error(`${agent} agent returned an empty answer`)
 
     // 3. Save both only now, so "Try again" after a failure doesn't duplicate the question
@@ -49,30 +46,9 @@ export const handleQuery = async (req, res) => {
             role: 'assistant',
             content,
             agent,
-            ...(sources?.length && { sources }),
-            ...(files?.length && { files })
+            ...(sources?.length && { sources })
         }
     })
 
     return res.status(200).json({ routeReason: reason, userMessage, assistantMessage })
-}
-
-// GET /files/:fileId?filename=...   Downloads a PDF / deck this user generated
-export const downloadFile = (req, res, next) => {
-    const { fileId } = req.params
-    const notFound = () => res.status(404).json({ message: 'File not found' })
-
-    const filePath = getFilePath(req.userId, fileId)
-    if (!filePath) return notFound()
-
-    // The name only labels the download; the real extension always wins
-    const extension = fileId.split('.').pop()
-    const requested = typeof req.query.filename === 'string' ? req.query.filename : ''
-    const filename = requested.endsWith(`.${extension}`) ? requested : `document.${extension}`
-
-    res.download(filePath, filename, (error) => {
-        if (!error || res.headersSent) return
-        if (error.code === 'ENOENT') return notFound()
-        next(error)
-    })
 }

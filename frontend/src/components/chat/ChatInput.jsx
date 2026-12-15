@@ -53,7 +53,7 @@ const ChatInput = ({ onSend, disabled }) => {
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
         disabled={disabled}
-        placeholder="Ask anything, or ask for a PDF or slide deck…"
+        placeholder="Ask a question, get help with code, or search the web…"
         className="max-h-[200px] flex-1 resize-none bg-transparent px-2 py-2 text-sm outline-none placeholder:text-slate-400 disabled:opacity-60"
       />
       <button

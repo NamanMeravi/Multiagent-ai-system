@@ -22,20 +22,6 @@ export const AGENTS = {
     dotClass: 'bg-emerald-500',
     example: 'Write a JavaScript debounce function with an example',
   },
-  pdf: {
-    label: 'PDF',
-    description: 'Generate a downloadable PDF document',
-    badgeClass: 'bg-rose-50 text-rose-700 ring-rose-200',
-    dotClass: 'bg-rose-500',
-    example: 'Create a PDF report on the benefits of solar energy',
-  },
-  ppt: {
-    label: 'Slides',
-    description: 'Generate a PowerPoint presentation',
-    badgeClass: 'bg-amber-50 text-amber-700 ring-amber-200',
-    dotClass: 'bg-amber-500',
-    example: 'Make a 5-slide presentation about remote work',
-  },
 }
 
 export const getAgent = (key) => AGENTS[key] ?? AGENTS.chat

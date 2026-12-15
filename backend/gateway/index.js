@@ -1,9 +1,8 @@
-// Must be the first import: loads .env before the shared Redis client reads REDIS_URI
+// Must be the first import: loads .env before any other module reads process.env
 import 'dotenv/config'
 import express from 'express'
 import morgan from 'morgan'
 import cookieParser from 'cookie-parser'
-import { connectRedis } from '../shared/redis/redis.js'
 import { proxyWithHeader } from './utils/proxyWithHeader.js'
 import { requireAuth } from './middleware/auth.middleware.js'
 
@@ -23,7 +22,7 @@ app.get('/',(req,res)=>{
 // Public: the auth service handles its own login checks
 app.use('/api/auth', proxyWithHeader(process.env.AUTH_SERVICE, 'auth'))
 
-// Protected: the gateway checks the session, then tells the service who the user is
+// Protected: the gateway checks the token, then tells the service who the user is
 app.use('/api/chat', requireAuth, proxyWithHeader(process.env.CHAT_SERVICE, 'chat', { withUser: true }))
 app.use('/api/agent', requireAuth, proxyWithHeader(process.env.AGENT_SERVICE, 'agent', { withUser: true }))
 
@@ -40,9 +39,6 @@ app.use((err,req,res,next)=>{
     message: status < 500 && err.expose ? err.message : "Internal server error"
   })
 })
-
-// Sessions are checked in Redis, so connect before accepting requests
-await connectRedis()
 
 app.listen(PORT,()=>{
     console.log(`gateway started at port ${PORT}`);

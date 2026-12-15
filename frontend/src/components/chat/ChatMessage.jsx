@@ -1,5 +1,4 @@
 import AgentBadge from './AgentBadge'
-import FileAttachment from './FileAttachment'
 import MarkdownContent from './MarkdownContent'
 import SourcesList from './SourcesList'
 
@@ -27,14 +26,6 @@ const ChatMessage = ({ message }) => {
         )}
         <div className="rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200">
           <MarkdownContent>{message.content}</MarkdownContent>
-
-          {message.files?.length > 0 && (
-            <div className="mt-3 space-y-2">
-              {message.files.map((file) => (
-                <FileAttachment key={file.fileId} file={file} />
-              ))}
-            </div>
-          )}
 
           {message.sources?.length > 0 && <SourcesList sources={message.sources} />}
         </div>

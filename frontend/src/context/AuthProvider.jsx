@@ -5,10 +5,10 @@ import { setUnauthorizedHandler } from '@/utils/axios'
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
-  // True until we know whether the user already has a valid session (cookie)
+  // True until we know whether the user is already logged in (valid cookie)
   const [isLoading, setIsLoading] = useState(true)
 
-  // Ask the backend who is logged in. The session cookie is httpOnly, so
+  // Ask the backend who is logged in. The auth cookie is httpOnly, so
   // JavaScript can't read it — calling /auth/me is the only way to know.
   // Exposed so pages can re-sync the user (e.g. after a profile update).
   const refreshUser = useCallback(async () => {
@@ -20,7 +20,7 @@ export const AuthProvider = ({ children }) => {
     }
   }, [])
 
-  // On app start, check for an existing session. State is only updated in the
+  // On app start, check for an existing login. State is only updated in the
   // promise callbacks, and ignored if the component unmounted meanwhile.
   useEffect(() => {
     let isActive = true
@@ -36,7 +36,7 @@ export const AuthProvider = ({ children }) => {
     }
   }, [])
 
-  // If any API call returns 401 (session expired or deleted in Redis), drop the
+  // If any API call returns 401 (token missing or expired), drop the
   // user. Protected routes then redirect to /login automatically.
   useEffect(() => {
     setUnauthorizedHandler(() => setUser(null))

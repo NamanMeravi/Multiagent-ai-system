@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 const STEPS = [
   { after: 0, text: 'Routing your request to the right agent…' },
   { after: 4000, text: 'The agent is working on it…' },
-  { after: 15000, text: 'Still working. Documents and slides can take up to a minute…' },
+  { after: 15000, text: 'Still working. Some answers can take up to a minute…' },
 ]
 
 const ThinkingIndicator = () => {

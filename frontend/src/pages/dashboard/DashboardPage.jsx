@@ -47,7 +47,7 @@ const DashboardPage = () => {
           </Link>
         </div>
 
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-5 grid gap-3 sm:grid-cols-3">
           {Object.entries(AGENTS).map(([key, agent]) => (
             <li key={key} className="rounded-xl border border-slate-200 p-4">
               <span className="flex items-center gap-2 text-sm font-semibold text-slate-900">

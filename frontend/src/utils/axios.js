@@ -14,7 +14,7 @@ const api = axios.create({
 
 // ---- 401 handling -------------------------------------------------------
 // AuthProvider registers a callback here, so that when any request comes back
-// 401 (session expired / logged out elsewhere) the app clears the user and
+// 401 (token missing or expired) the app clears the user and
 // redirects to login. Kept as a callback so this file doesn't depend on React.
 let onUnauthorized = null
 

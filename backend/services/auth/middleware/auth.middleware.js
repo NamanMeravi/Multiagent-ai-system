@@ -1,8 +1,7 @@
 import jwt from 'jsonwebtoken'
-import { getSession } from '../../../shared/redis/session.js'
 
-
-export const authUser= async(req, res, next)=> {
+// Valid token in the cookie  ->  req.user = { id, username }
+export const authUser = (req, res, next)=> {
     const token = req.cookies?.token
 
     if (!token) {
@@ -12,26 +11,14 @@ export const authUser= async(req, res, next)=> {
     }
 
     try {
+        // Throws if the token was changed or has expired
         const decoded = jwt.verify(token, process.env.JWT_KEY)
-
-        // The token is only valid while its session still exists in Redis
-        const session = await getSession(decoded.sid)
-        if (!session) {
-            return res.status(401).json({
-                message: "Session expired or logged out."
-            })
-        }
-
-        req.user = { id: session.userId, sid: decoded.sid, ...session }
-
-        return next()
+        req.user = { id: decoded.id, username: decoded.username }
     } catch (error) {
-        if (error.name !== 'JsonWebTokenError' && error.name !== 'TokenExpiredError') {
-            return next(error)
-        }
         return res.status(401).json({
-            message: "Invalid token."
+            message: "Invalid or expired token."
         })
     }
 
+    return next()
 }

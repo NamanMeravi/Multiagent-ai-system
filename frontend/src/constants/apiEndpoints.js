@@ -13,6 +13,5 @@ export const API_ENDPOINTS = {
   },
   AGENT: {
     QUERY: '/agent/query',
-    FILE: (fileId) => `/agent/files/${fileId}`,
   },
 }
