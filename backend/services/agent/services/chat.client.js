@@ -5,6 +5,10 @@ const request = async (path, { userId, ...options }) => {
         ...options,
         headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
         signal: AbortSignal.timeout(10_000)
+    }).catch((error) => {
+        // Service down or too slow. `expose`: index.js may show this message to the user
+        console.log('chat service unavailable:', error.cause?.code ?? error.name)
+        throw Object.assign(new Error('chat service unavailable'), { status: 503, expose: true })
     })
 
     const data = await res.json().catch(() => ({}))
