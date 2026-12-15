@@ -1,6 +1,7 @@
 import User from "../models/auth.model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { signupSchema, loginSchema } from "../validators/auth.validator.js";
 
 // Shared cookie settings. `secure` (HTTPS-only) is turned on in production;
 // maxAge matches the 1-day JWT lifetime so the cookie and token expire together.
@@ -22,13 +23,13 @@ const setTokenCookie = (res, user)=>{
 
 export const signup = async(req,res,next)=>{
     try {
-        const {username,email,password} = req.body;
-
-    if(!username || !email || !password){
+    const body = signupSchema.safeParse(req.body ?? {})
+    if(!body.success){
         return res.status(400).json({
-            message:"Please provide all field"
+            message:body.error.issues[0].message
         })
     }
+    const {username,email,password} = body.data;
 
     const userexist = await User.findOne({
         $or:[{username},{email}]
@@ -62,6 +63,12 @@ export const signup = async(req,res,next)=>{
         }
     })
     } catch (error) {
+        // Two signups at the same moment both pass the check above; the unique index stops the second
+        if (error.code === 11000) {
+            return res.status(409).json({
+                message:"user already exist"
+            })
+        }
         console.log(error, "error in signup controller");
         return res.status(500).json({
             message:"Unable to register user"
@@ -74,13 +81,13 @@ export const signup = async(req,res,next)=>{
 export const login = async(req,res,next)=>{
   try {
       
-    const {email,password} = req.body;
-
-    if(!email || !password){
+    const body = loginSchema.safeParse(req.body ?? {})
+    if(!body.success){
         return res.status(400).json({
-            message:"Please provide email and password"
+            message:body.error.issues[0].message
         })
     }
+    const {email,password} = body.data;
 
     const user = await User.findOne({email}).select('+password');
 

@@ -6,6 +6,12 @@ export const createConversation = async(req,res)=>{
     try {
         const { title } = req.body ?? {}
 
+        if (title != null && typeof title !== "string") {
+            return res.status(400).json({
+                message:"title must be text"
+            })
+        }
+
         const conversation = await Conversation.create({
             userId: req.userId,
             // Optional; the model defaults to "New Chat"
