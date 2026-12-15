@@ -61,11 +61,11 @@ const titleFromMessage = (content)=>{
 }
 
 // POST /conversations/:conversationId/messages
-// body: { role, content }  + for assistant messages: { agent?, files?, sources? }
+// body: { role, content }  + for assistant messages: { agent?, sources? }
 export const saveMessage = async(req,res)=>{
     try {
         const { conversationId } = req.params
-        const { role, content, agent, files, sources } = req.body ?? {}
+        const { role, content, agent, sources } = req.body ?? {}
 
         if (!MESSAGE_ROLES.includes(role)) {
             return res.status(400).json({
@@ -91,7 +91,7 @@ export const saveMessage = async(req,res)=>{
             role,
             content,
             // Agent details only make sense on the assistant's reply
-            ...(role === "assistant" && { agent, files, sources })
+            ...(role === "assistant" && { agent, sources })
         })
 
         // First user message names the chat (instead of "New Chat")
@@ -108,7 +108,7 @@ export const saveMessage = async(req,res)=>{
             data: savedMessage
         })
     } catch (error) {
-        // e.g. unknown agent name, or a file without a fileId
+        // e.g. unknown agent name, or a source without a url
         if (error.name === "ValidationError") {
             return res.status(400).json({
                 message: Object.values(error.errors).map((e)=> e.message).join(", ")

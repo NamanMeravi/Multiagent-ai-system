@@ -163,9 +163,3 @@ temp/
 *.tmp
 *.bak
 *.old
-
-# ==========================================
-# GENERATED FILES (agent service)
-# ==========================================
-
-backend/services/agent/storage/

@@ -11,7 +11,7 @@ const EmptyChatState = ({ onPick, disabled }) => (
       Ask anything. A router agent sends your request to the right specialist.
     </p>
 
-    <div className="mt-8 grid w-full gap-3 sm:grid-cols-2">
+    <div className="mt-8 grid w-full gap-3 sm:grid-cols-3">
       {Object.entries(AGENTS).map(([key, agent]) => (
         <button
           key={key}

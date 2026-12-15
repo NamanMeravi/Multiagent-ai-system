@@ -1,13 +1,6 @@
 import mongoose from "mongoose";
 
-export const AGENTS = ["chat","search","coding","pdf","ppt"]
-
-// A PDF / deck produced by the agent service (the file itself lives there)
-const FileSchema = new mongoose.Schema({
-    fileId:{ type:String, required:true },
-    filename:{ type:String, required:true },
-    type:{ type:String, enum:["pdf","pptx"], required:true }
-},{ _id:false })
+export const AGENTS = ["chat","search","coding"]
 
 // A web page the search agent used
 const SourceSchema = new mongoose.Schema({
@@ -33,14 +26,10 @@ const MessageSchema = new mongoose.Schema({
         required:true
     },
 
-    // Assistant messages only: which agent answered, and what it produced
+    // Assistant messages only: which agent answered, and the pages it used
     agent:{
         type:String,
         enum:AGENTS
-    },
-    files:{
-        type:[FileSchema],
-        default:undefined
     },
     sources:{
         type:[SourceSchema],
