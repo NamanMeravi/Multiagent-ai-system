@@ -20,10 +20,10 @@ export const handleQuery = async (req, res) => {
         return res.status(400).json({ message: body.error.issues[0].message })
     }
     const { conversationId, query } = body.data
-    const { userId } = req
+    const { token } = req
 
     // 1. Conversation so far (404 if it isn't this user's) + the new question
-    const history = await getMessages({ userId, conversationId })
+    const history = await getMessages({ token, conversationId })
     const messages = [
         ...history.slice(-HISTORY_LIMIT).map(({ role, content }) => ({ role, content })),
         { role: 'user', content: query }
@@ -35,12 +35,12 @@ export const handleQuery = async (req, res) => {
 
     // 3. Save both only now, so "Try again" after a failure doesn't duplicate the question
     const userMessage = await saveMessage({
-        userId,
+        token,
         conversationId,
         message: { role: 'user', content: query }
     })
     const assistantMessage = await saveMessage({
-        userId,
+        token,
         conversationId,
         message: {
             role: 'assistant',
