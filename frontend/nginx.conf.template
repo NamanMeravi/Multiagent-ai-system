@@ -1,0 +1,41 @@
+# Look the gateway's address up again every 10s, so it can restart with a new IP
+resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
+
+upstream gateway {
+    zone gateway 64k;
+    server ${GATEWAY_HOST} resolve;
+}
+
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # Same origin for the page and the API, so the login cookie needs no CORS setup
+    location /api/ {
+        proxy_pass http://gateway;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
+        # Agents can take minutes; the frontend gives up after 3
+        proxy_read_timeout 200s;
+        # Above the gateway's 1 MB limit, so the gateway sends its own "too large" message
+        client_max_body_size 10m;
+    }
+
+    # Built files have a hash in their name, so they never change
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    # React Router handles every other URL
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri /index.html;
+    }
+}
