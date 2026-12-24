@@ -41,7 +41,7 @@ const ChatInput = ({ onSend, disabled }) => {
         e.preventDefault()
         submit()
       }}
-      className="flex items-end gap-2 rounded-2xl border border-slate-300 bg-white p-2 shadow-sm focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-100"
+      className="flex items-end gap-2 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 shadow-sm focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-100 dark:focus-within:ring-brand-500/30"
     >
       <label htmlFor="chat-input" className="sr-only">Message</label>
       <textarea
@@ -54,7 +54,7 @@ const ChatInput = ({ onSend, disabled }) => {
         onKeyDown={handleKeyDown}
         disabled={disabled}
         placeholder="Ask a question, get help with code, or search the web…"
-        className="max-h-[200px] flex-1 resize-none bg-transparent px-2 py-2 text-sm outline-none placeholder:text-slate-400 disabled:opacity-60"
+        className="max-h-[200px] flex-1 resize-none bg-transparent px-2 py-2 text-sm outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 disabled:opacity-60"
       />
       <button
         type="submit"

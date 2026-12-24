@@ -123,7 +123,7 @@ const ChatPage = () => {
     <div className="flex h-full">
       {/* Sidebar: always visible from md up, a slide-over on small screens */}
       <div
-        className={`fixed inset-y-0 left-0 z-30 w-72 border-r border-slate-200 transition-transform md:static md:z-auto md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 w-72 border-r border-slate-200 dark:border-slate-800 transition-transform md:static md:z-auto md:translate-x-0 ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -140,16 +140,16 @@ const ChatPage = () => {
           type="button"
           aria-label="Close conversations"
           onClick={() => setIsSidebarOpen(false)}
-          className="fixed inset-0 z-20 bg-slate-900/30 md:hidden"
+          className="fixed inset-0 z-20 bg-slate-900/30 dark:bg-black/60 md:hidden"
         />
       )}
 
       <section className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center gap-2 border-b border-slate-200 bg-white px-4 py-2 md:hidden">
+        <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2 md:hidden">
           <button
             type="button"
             onClick={() => setIsSidebarOpen(true)}
-            className="rounded-lg px-2 py-1 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            className="rounded-lg px-2 py-1 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             ☰ Conversations
           </button>
@@ -160,7 +160,7 @@ const ChatPage = () => {
             {showEmptyState && <EmptyChatState onPick={send} disabled={isSending} />}
 
             {isLoadingMessages && (
-              <div className="flex justify-center py-10 text-brand-600">
+              <div className="flex justify-center py-10 text-brand-600 dark:text-brand-400">
                 <Spinner size="lg" />
               </div>
             )}
@@ -198,7 +198,7 @@ const ChatPage = () => {
           </div>
         </div>
 
-        <div className="border-t border-slate-200 bg-slate-50 px-4 py-3">
+        <div className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 py-3">
           <div className="mx-auto max-w-3xl">
             <ChatInput onSend={send} disabled={isSending || isLoadingMessages || Boolean(loadError)} />
             <p className="mt-1.5 text-center text-xs text-slate-400">

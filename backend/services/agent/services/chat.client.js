@@ -1,9 +1,9 @@
 // Calls the chat service directly (not through the gateway), as the logged-in user.
 // The chat service checks that the conversation belongs to that user.
-const request = async (path, { userId, ...options }) => {
+const request = async (path, { token, ...options }) => {
     const res = await fetch(`${process.env.CHAT_SERVICE}${path}`, {
         ...options,
-        headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
+        headers: { 'Content-Type': 'application/json', Cookie: `token=${token}` },
         signal: AbortSignal.timeout(10_000)
     }).catch((error) => {
         // Service down or too slow. `expose`: index.js may show this message to the user
@@ -22,14 +22,14 @@ const request = async (path, { userId, ...options }) => {
     return data
 }
 
-export const getMessages = async ({ userId, conversationId }) => {
-    const { messages } = await request(`/conversations/${conversationId}/messages`, { userId })
+export const getMessages = async ({ token, conversationId }) => {
+    const { messages } = await request(`/conversations/${conversationId}/messages`, { token })
     return messages
 }
 
-export const saveMessage = async ({ userId, conversationId, message }) => {
+export const saveMessage = async ({ token, conversationId, message }) => {
     const { data } = await request(`/conversations/${conversationId}/messages`, {
-        userId,
+        token,
         method: 'POST',
         body: JSON.stringify(message)
     })

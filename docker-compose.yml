@@ -1,0 +1,52 @@
+# Runs the whole app: docker compose up --build   ->   http://localhost:8080
+# Only the frontend is reachable from outside; the other services talk on Docker's private network.
+# Secrets come from each service's own .env file and are never copied into an image.
+# `environment` overrides the localhost addresses in those files with container names.
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      GATEWAY_HOST: gateway:8000
+    depends_on: [gateway]
+    restart: unless-stopped
+
+  gateway:
+    build: ./backend/gateway
+    env_file: ./backend/gateway/.env
+    environment:
+      PORT: 8000
+      AUTH_SERVICE: http://auth:8001
+      CHAT_SERVICE: http://chat:8002
+      AGENT_SERVICE: http://agent:8003
+    depends_on: [auth, chat, agent]
+    init: true
+    restart: unless-stopped
+
+  auth:
+    build: ./backend/services/auth
+    env_file: ./backend/services/auth/.env
+    environment:
+      PORT: 8001
+    init: true
+    restart: unless-stopped
+
+  chat:
+    build: ./backend/services/chat
+    env_file: ./backend/services/chat/.env
+    environment:
+      PORT: 8002
+    init: true
+    restart: unless-stopped
+
+  agent:
+    build: ./backend/services/agent
+    env_file: ./backend/services/agent/.env
+    environment:
+      PORT: 8003
+      CHAT_SERVICE: http://chat:8002
+    depends_on: [chat]
+    init: true
+    restart: unless-stopped

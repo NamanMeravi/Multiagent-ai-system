@@ -1,12 +1,21 @@
-// The gateway checks the login and sends the user's id in the x-user-id header.
-// This service trusts that header, so it must only be reachable through the gateway.
-export const requireUser = (req, res, next) => {
-    const userId = req.get('x-user-id')
+import jwt from 'jsonwebtoken'
 
-    if (!userId) {
-        return res.status(401).json({ message: 'Unauthorized' })
+// Lets the request through only with a valid token in the cookie.
+// req.token is passed on to the chat service, which reads the user's id from it.
+export const requireUser = (req, res, next) => {
+    const token = req.cookies?.token
+
+    if (!token) {
+        return res.status(401).json({ message: 'Token not provided.' })
     }
 
-    req.userId = userId
+    try {
+        // Throws if the token was changed or has expired
+        jwt.verify(token, process.env.JWT_KEY)
+    } catch (error) {
+        return res.status(401).json({ message: 'Invalid or expired token.' })
+    }
+
+    req.token = token
     return next()
 }

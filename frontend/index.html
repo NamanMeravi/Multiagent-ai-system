@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Set the theme before the first paint, so dark mode doesn't flash white.
+         Uses the saved choice, or the computer's setting if there is none. -->
+    <script>
+      let savedTheme = null
+      try { savedTheme = localStorage.getItem('theme') } catch { /* storage blocked */ }
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : prefersDark)
+    </script>
     <title>Multi-Agent AI Platform</title>
   </head>
   <body>

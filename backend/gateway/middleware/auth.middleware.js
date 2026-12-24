@@ -1,8 +1,7 @@
 import jwt from 'jsonwebtoken'
 
-// Checks the login once, at the gateway, for every protected service.
+// Stops requests without a valid login before they reach a protected service.
 // Valid token in the cookie  ->  req.user = { userId, username }
-// The proxy then passes req.user.userId to the service as the x-user-id header.
 export const requireAuth = (req, res, next)=>{
     const token = req.cookies?.token
 

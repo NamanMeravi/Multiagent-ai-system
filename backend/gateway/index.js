@@ -3,7 +3,7 @@ import 'dotenv/config'
 import express from 'express'
 import morgan from 'morgan'
 import cookieParser from 'cookie-parser'
-import { proxyWithHeader } from './utils/proxyWithHeader.js'
+import { proxyTo } from './utils/proxy.js'
 import { requireAuth } from './middleware/auth.middleware.js'
 
 const PORT = process.env.PORT
@@ -20,11 +20,11 @@ app.get('/',(req,res)=>{
 })
 
 // Public: the auth service handles its own login checks
-app.use('/api/auth', proxyWithHeader(process.env.AUTH_SERVICE, 'auth'))
+app.use('/api/auth', proxyTo(process.env.AUTH_SERVICE, 'auth'))
 
-// Protected: the gateway checks the token, then tells the service who the user is
-app.use('/api/chat', requireAuth, proxyWithHeader(process.env.CHAT_SERVICE, 'chat', { withUser: true }))
-app.use('/api/agent', requireAuth, proxyWithHeader(process.env.AGENT_SERVICE, 'agent', { withUser: true }))
+// Protected: requests without a valid token stop here; each service also verifies the token itself
+app.use('/api/chat', requireAuth, proxyTo(process.env.CHAT_SERVICE, 'chat'))
+app.use('/api/agent', requireAuth, proxyTo(process.env.AGENT_SERVICE, 'agent'))
 
 // 404 for unknown routes
 app.use((req,res)=>{

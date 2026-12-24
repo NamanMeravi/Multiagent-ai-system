@@ -4,7 +4,7 @@ import { requireUser } from '../middleware/user.middleware.js'
 
 const router = express.Router()
 
-// Every chat route needs a user (x-user-id from the gateway)
+// Every chat route needs a user (verified from the JWT cookie)
 router.use(requireUser)
 
 // Reached through the gateway with the /api/chat prefix, e.g. /api/chat/conversations

@@ -4,7 +4,7 @@ Pick a scenario and step through it. The orange line is what is happening now.
 
 1. **1. React sends the question** POST /api/agent/query with the conversation id. A new chat creates its conversation first.
 2. **2. Gateway checks the JWT**It reads the token from the cookie. Missing, changed or expired means 401.
-3. **3. Gateway forwards it to the agent service**It adds x-user-id, so the service knows who is asking.
+3. **3. Gateway forwards it to the agent service**The cookie goes with it, so the service can check the JWT itself.
 4. **4. Agent loads the conversation**The chat service returns the messages only if the conversation is yours.
 5. **5. LangGraph starts**The graph gets the recent messages plus the new question.
 6. **6. Router node picks an agent**Gemini chooses chat, coding or search.
@@ -143,13 +143,13 @@ utils/axios.js, utils/getErrorMessage.js
 
 ## Backend: one front door, three services
 
-Only the gateway should be reachable from outside. The chat and agent services trust the `x-user-id` header, so their ports must stay private.
+Only the gateway should be reachable from outside. The auth, chat and agent services also verify the JWT themselves, using the same `JWT_KEY`.
 
 ### Gateway
 
-Checks the login once, for every protected service.
+Stops requests without a valid login before they reach a protected service.
 
-gateway/index.js, auth.middleware.js, proxyWithHeader.js
+gateway/index.js, auth.middleware.js, proxy.js
 
 **Request arrives** Any path under /api
 
@@ -171,7 +171,7 @@ gateway/index.js, auth.middleware.js, proxyWithHeader.js
 
 *Yes*
 
-**Set x-user-id** Delete any copy the browser sent, then add the real id from the JWT.
+**Forward the request** Unchanged, including the cookie with the JWT.
 
 **Is the service running?** Chat on :8002, agent on :8003
 
@@ -247,9 +247,9 @@ The only service that opens the chat database.
 
 services/chat/controllers/chat.controller.js
 
-**Is there an x-user-id?** Set by the gateway or the agent service
+**Is the JWT valid?** Read from the cookie. It gives the user id.
 
-**No:** 401 Unauthorized
+**No:** 401 Token not provided, or invalid or expired
 
 *Yes*
 
@@ -287,9 +287,9 @@ Wraps the LangGraph run below.
 
 services/agent/controllers/agent.controller.js
 
-**Is there an x-user-id?**
+**Is the JWT valid?** Read from the cookie, then passed on to the chat service.
 
-**No:** 401 Unauthorized
+**No:** 401 Token not provided, or invalid or expired
 
 *Yes*
 

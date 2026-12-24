@@ -1,6 +1,7 @@
 // Must be the first import: loads .env before any other module reads process.env
 import 'dotenv/config'
 import express from 'express'
+import cookieParser from 'cookie-parser'
 import agentRoute from './routes/agent.route.js'
 
 const PORT = process.env.PORT
@@ -8,6 +9,7 @@ const PORT = process.env.PORT
 const app = express()
 
 app.use(express.json())
+app.use(cookieParser())
 
 app.use('/', agentRoute)
 

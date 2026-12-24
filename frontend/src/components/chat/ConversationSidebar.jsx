@@ -5,7 +5,7 @@ import Spinner from '@/components/ui/Spinner'
 
 // List of the user's conversations, newest activity first
 const ConversationSidebar = ({ conversations, isLoading, error, onNewChat, onSelect }) => (
-  <aside className="flex h-full w-full flex-col bg-white">
+  <aside className="flex h-full w-full flex-col bg-white dark:bg-slate-900">
     <div className="p-3">
       <button
         type="button"
@@ -21,15 +21,15 @@ const ConversationSidebar = ({ conversations, isLoading, error, onNewChat, onSel
 
     <nav className="flex-1 overflow-y-auto px-2 pb-3" aria-label="Conversations">
       {isLoading && (
-        <div className="flex justify-center py-6 text-brand-600">
+        <div className="flex justify-center py-6 text-brand-600 dark:text-brand-400">
           <Spinner />
         </div>
       )}
 
-      {!isLoading && error && <p className="px-3 py-4 text-sm text-red-600">{error}</p>}
+      {!isLoading && error && <p className="px-3 py-4 text-sm text-red-600 dark:text-red-400">{error}</p>}
 
       {!isLoading && !error && conversations.length === 0 && (
-        <p className="px-3 py-4 text-sm text-slate-500">No conversations yet.</p>
+        <p className="px-3 py-4 text-sm text-slate-500 dark:text-slate-400">No conversations yet.</p>
       )}
 
       <ul className="space-y-0.5">
@@ -40,7 +40,7 @@ const ConversationSidebar = ({ conversations, isLoading, error, onNewChat, onSel
               onClick={onSelect}
               className={({ isActive }) =>
                 `block rounded-lg px-3 py-2 transition ${
-                  isActive ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-100'
+                  isActive ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`
               }
             >
