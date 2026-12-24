@@ -24,7 +24,7 @@ const ChatMessage = ({ message }) => {
             <AgentBadge agent={message.agent} />
           </div>
         )}
-        <div className="rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200">
+        <div className="rounded-2xl rounded-tl-md bg-white dark:bg-slate-900 px-4 py-3 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800">
           <MarkdownContent>{message.content}</MarkdownContent>
 
           {message.sources?.length > 0 && <SourcesList sources={message.sources} />}

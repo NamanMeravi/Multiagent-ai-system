@@ -44,8 +44,8 @@ const LoginPage = () => {
   return (
     <>
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-slate-900">Welcome back</h2>
-        <p className="mt-1 text-sm text-slate-500">Log in to continue to your workspace.</p>
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Welcome back</h2>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Log in to continue to your workspace.</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -78,9 +78,9 @@ const LoginPage = () => {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
         Don&apos;t have an account?{' '}
-        <Link to={ROUTES.SIGNUP} className="font-semibold text-brand-600 hover:text-brand-700">
+        <Link to={ROUTES.SIGNUP} className="font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
           Sign up
         </Link>
       </p>

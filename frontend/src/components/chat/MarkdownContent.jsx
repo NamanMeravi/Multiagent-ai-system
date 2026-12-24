@@ -13,7 +13,7 @@ const components = {
 // Renders an agent's Markdown answer (headings, lists, tables, code blocks).
 // Raw HTML in the text is not rendered, so model output can't inject markup.
 const MarkdownContent = ({ children }) => (
-  <div className="prose prose-sm prose-slate max-w-none prose-pre:bg-slate-900 prose-pre:text-slate-100 prose-code:before:content-none prose-code:after:content-none prose-a:text-brand-600">
+  <div className="prose prose-sm prose-slate dark:prose-invert max-w-none prose-pre:bg-slate-900 dark:prose-pre:bg-slate-950 prose-pre:text-slate-100 prose-code:before:content-none prose-code:after:content-none prose-a:text-brand-600 dark:prose-a:text-brand-400">
     <Markdown remarkPlugins={[remarkGfm]} components={components}>
       {children}
     </Markdown>

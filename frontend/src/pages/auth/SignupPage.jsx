@@ -50,8 +50,8 @@ const SignupPage = () => {
   return (
     <>
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-slate-900">Create your account</h2>
-        <p className="mt-1 text-sm text-slate-500">Get started with your AI agents in seconds.</p>
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Create your account</h2>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Get started with your AI agents in seconds.</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -105,9 +105,9 @@ const SignupPage = () => {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
         Already have an account?{' '}
-        <Link to={ROUTES.LOGIN} className="font-semibold text-brand-600 hover:text-brand-700">
+        <Link to={ROUTES.LOGIN} className="font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
           Log in
         </Link>
       </p>
